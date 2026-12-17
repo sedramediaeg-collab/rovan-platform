@@ -1,0 +1,758 @@
+[
+  {
+    "n": 1,
+    "line": "AZ",
+    "title": "Gold Rejuvenate Cream",
+    "packName": "Gold Rejuvenate Cream",
+    "tagline": "The 24K Golden Renewal — Luxury 24K Gold Firming & Radiance Cream",
+    "facts": [
+      "All skin types",
+      "50 ml / 1.7 fl oz",
+      "Infused with 24K gold"
+    ],
+    "forWho": "Mature or tired-looking skin seeking a premium daily cream",
+    "shortDescription": "A luxurious 24K gold cream for luminous, hydrated and smoother-looking skin.",
+    "currentUrl": null,
+    "keyIngredients": [
+      {
+        "name": "24-Karat Gold, Silver & Copper",
+        "whatItDoes": "Copper supports collagen and elastin cross-linking; gold adds instant radiance"
+      },
+      {
+        "name": "Hyaluronic Acid",
+        "whatItDoes": "Binds water in the skin to plump and soften fine lines"
+      },
+      {
+        "name": "Biomimetic Lipids & Vitamin E",
+        "whatItDoes": "Lecithin, grape seed and sunflower oils rebuild the barrier; vitamin E neutralises free radicals"
+      },
+      {
+        "name": "SEA PLASMA®",
+        "whatItDoes": "Over 100 marine minerals and trace elements to nourish and energise skin"
+      }
+    ],
+    "benefitsTitle": "Reawaken Youth. Reveal Radiance.",
+    "benefits": [
+      {
+        "title": "Collagen III Support",
+        "text": "With Active Vitamin C-25%, helps your skin build youthful collagen III"
+      },
+      {
+        "title": "Firmer Skin",
+        "text": "Copper strengthens collagen and elastin fibres for density and elasticity"
+      },
+      {
+        "title": "Lasting Hydration",
+        "text": "Hyaluronic acid plumps skin and softens fine lines"
+      },
+      {
+        "title": "Radiant Glow",
+        "text": "Restores a luminous, visibly refreshed complexion"
+      }
+    ],
+    "howToUse": {
+      "timing": "Morning and evening",
+      "steps": [
+        {
+          "title": "Cleanse",
+          "text": "Start with the Algae Cleanser"
+        },
+        {
+          "title": "Prep",
+          "text": "Apply Gold Rejuvenate Serum"
+        },
+        {
+          "title": "Apply",
+          "text": "Smooth the cream over the face, morning and evening"
+        }
+      ],
+      "note": {
+        "label": "Collagen boost",
+        "text": "For collagen support, mix the cream in your palm with Active Vitamin C-25% first"
+      }
+    }
+  },
+  {
+    "n": 2,
+    "line": "AFACEZ",
+    "title": "Gold Rejuvenate Serum",
+    "packName": "Gold Rejuvenate Serum",
+    "tagline": "The Golden Peptide Elixir — Luxury Gold & Peptide Age-Defying Radiance Serum",
+    "facts": [
+      "Age-defying serum",
+      "Peptide care",
+      "Infused with 24K gold",
+      "also in 15 ml"
+    ],
+    "forWho": "Premium anti-aging consumers seeking radiance and peptide care",
+    "shortDescription": "Precious-metal radiance meets advanced peptide skincare in a lightweight rejuvenating serum.",
+    "currentUrl": "/product/gold-anti-aging-serum-2/",
+    "keyIngredients": [
+      {
+        "name": "Gold, Silver & Copper",
+        "whatItDoes": "Precious minerals that help defend against oxidative stress"
+      },
+      {
+        "name": "Palmitoyl Pentapeptide‑4",
+        "whatItDoes": "A signal peptide that stimulates collagen I and III production"
+      },
+      {
+        "name": "SEA PLASMA® & Hyaluronic Acid",
+        "whatItDoes": "With green algae: marine minerals and humectants that hydrate and re-energise fatigued skin"
+      },
+      {
+        "name": "Tara Gum & Biosaccharides",
+        "whatItDoes": "Form a fine film for instant tightening and pollution protection"
+      }
+    ],
+    "benefitsTitle": "Glow From Within",
+    "benefits": [
+      {
+        "title": "Instant Radiance",
+        "text": "Gold, silver and copper catch the light for a lit-from-within glow"
+      },
+      {
+        "title": "Collagen Signalling",
+        "text": "Improves the look of firmness and elasticity over time"
+      },
+      {
+        "title": "Deep Hydration",
+        "text": "Hyaluronic acid and algae drench skin in moisture"
+      },
+      {
+        "title": "Daily Shield",
+        "text": "Helps protect skin from pollution and everyday stress"
+      }
+    ],
+    "howToUse": {
+      "timing": "On cleansed skin",
+      "steps": [
+        {
+          "title": "Cleanse",
+          "text": "Start with freshly cleansed skin"
+        },
+        {
+          "title": "Apply",
+          "text": "A few drops to the face, neck and décolleté"
+        },
+        {
+          "title": "Repeat",
+          "text": "Use morning and evening"
+        }
+      ],
+      "note": {
+        "label": "Follow with",
+        "text": "Gold Rejuvenate Cream mixed with Active Vitamin C-25%"
+      }
+    }
+  },
+  {
+    "n": 3,
+    "line": "AFACEZ",
+    "title": "Active Vitamin C-25% Powder",
+    "packName": "Active Vitamin C-25% in Powder",
+    "tagline": "The 25% Radiance Activator — Luxury 25% Vitamin C Brightening, Collagen-Boosting & Mineral UV-Filter Powder",
+    "facts": [
+      "All skin types",
+      "2 g",
+      "25% active vitamin C"
+    ],
+    "forWho": "Adults seeking concentrated brightening, collagen-support and adaptable skincare",
+    "shortDescription": "Activate your skincare with 25% Vitamin C: mix with a cream or serum to support collagen formation, enhance radiance and elevate your anti-aging routine.",
+    "currentUrl": "/product/active-vitamin-c-25-in-powder/",
+    "keyIngredients": [
+      {
+        "name": "L-Ascorbic Acid 25%",
+        "whatItDoes": "Pure vitamin C, the essential cofactor for collagen I and III synthesis"
+      },
+      {
+        "name": "Magnesium Ascorbyl Phosphate",
+        "whatItDoes": "A stable vitamin C derivative that converts to active vitamin C in the skin"
+      },
+      {
+        "name": "Zinc Oxide & Titanium Dioxide",
+        "whatItDoes": "Mineral powders for a soft-focus, satin finish"
+      },
+      {
+        "name": "Water-Free Formula",
+        "whatItDoes": "No oxidation in the vial, so every dose is fresh and potent"
+      }
+    ],
+    "benefitsTitle": "Fresh Vitamin C, Every Time",
+    "benefits": [
+      {
+        "title": "Collagen Support",
+        "text": "Supplies the vitamin C your skin needs to build firm, youthful collagen III"
+      },
+      {
+        "title": "Even Tone",
+        "text": "Inhibits tyrosinase to fade the look of dark spots and discolouration"
+      },
+      {
+        "title": "Brighter Skin",
+        "text": "Revives dull skin for a radiant, soft-focus finish"
+      }
+    ],
+    "howToUse": {
+      "timing": "On dry, cleansed skin",
+      "steps": [
+        {
+          "title": "Tap",
+          "text": "A peppercorn-sized amount into your palm"
+        },
+        {
+          "title": "Mix",
+          "text": "Blend with your AZ cream or serum"
+        },
+        {
+          "title": "Apply",
+          "text": "Straight away, morning and evening"
+        },
+        {
+          "title": "Store",
+          "text": "Away from light and heat"
+        }
+      ],
+      "note": {
+        "label": "Mix it into",
+        "text": "Gold Rejuvenate Cream, Sebum Equilibrating Cream, Sebum Equilibrating Emulsion"
+      }
+    }
+  },
+  {
+    "n": 4,
+    "line": "AFACEZ",
+    "title": "Regenerating Serum 2% HA & Blue Algae",
+    "packName": "Regenerating Serum H-2% Hyaluronic Acid and Blue Algae",
+    "tagline": "The Blue Hydration Rescue — Premium 2% Hyaluronic Acid & Blue Algae Recovery Serum",
+    "facts": [
+      "Dehydrated skin",
+      "2% hyaluronic acid",
+      "Blue algae"
+    ],
+    "forWho": "Dehydrated or sensitive-feeling skin; professional skincare routines",
+    "shortDescription": "A blue-algae hydration concentrate for skin that needs moisture, comfort and freshness.",
+    "currentUrl": "/product/regenerating-serum-2-hyaluronic-acid-and-blue-algae-2/",
+    "keyIngredients": [
+      {
+        "name": "Pure 2% Hyaluronic Acid",
+        "whatItDoes": "Binds water to plump and smooth skin instantly"
+      },
+      {
+        "name": "Blue Algae (Phycocyanin)",
+        "whatItDoes": "A natural antioxidant that neutralises free radicals and calms stressed skin"
+      },
+      {
+        "name": "Spirulina Amino Acids",
+        "whatItDoes": "Building blocks for healthy renewal and a fresher-looking complexion"
+      },
+      {
+        "name": "Spirulina Nutrients",
+        "whatItDoes": "Vitamins and minerals that nourish tired skin back to a healthy glow"
+      }
+    ],
+    "benefitsTitle": "Deep Hydration. Instant Calm.",
+    "benefits": [
+      {
+        "title": "Intense Hydration",
+        "text": "Long-lasting moisture for plump, supple skin"
+      },
+      {
+        "title": "Tightness Relief",
+        "text": "Instantly soothes dry, uncomfortable skin"
+      },
+      {
+        "title": "Antioxidant Shield",
+        "text": "Phycocyanin helps defend against daily oxidative stress"
+      },
+      {
+        "title": "Fresh Radiance",
+        "text": "Restores a healthy, refreshed glow"
+      }
+    ],
+    "howToUse": {
+      "timing": "Morning and evening",
+      "steps": [
+        {
+          "title": "Apply",
+          "text": "To the cleansed face and neck"
+        },
+        {
+          "title": "Absorb",
+          "text": "Let it absorb for a moment"
+        }
+      ],
+      "note": {
+        "label": "Follow with",
+        "text": "An AZ cream suited to your skin type"
+      }
+    }
+  },
+  {
+    "n": 5,
+    "line": "AZ",
+    "title": "Intensive Cell Regenerator",
+    "packName": "Intensive Cell Regenerator",
+    "tagline": "The Skin Recovery Shield — Advanced Botanical Skin Recovery & Comfort Gel",
+    "facts": [
+      "Sensitive & stressed skin",
+      "Recovery gel",
+      "Centella asiatica"
+    ],
+    "forWho": "Stressed, sensitive-feeling skin; aesthetic clinics with approved protocols",
+    "shortDescription": "A botanical recovery gel designed to comfort and support stressed-looking skin.",
+    "currentUrl": "/product/intensive-cell-regenerator-2/",
+    "keyIngredients": [
+      {
+        "name": "Centella Asiatica",
+        "whatItDoes": "Asiaticoside and madecassoside stimulate collagen I, collagen III and fibronectin"
+      },
+      {
+        "name": "Ginkgo Biloba & Panax Ginseng",
+        "whatItDoes": "Antioxidants that support microcirculation and revive dull skin"
+      },
+      {
+        "name": "Gentian Root",
+        "whatItDoes": "Calms redness, heat and discomfort"
+      },
+      {
+        "name": "SEA PLASMA® Gel",
+        "whatItDoes": "With carob gum and casein: a mineral-rich gel that forms a breathable second skin"
+      }
+    ],
+    "benefitsTitle": "Calm & Restore",
+    "benefits": [
+      {
+        "title": "Soothing Relief",
+        "text": "Eases redness, heat and discomfort"
+      },
+      {
+        "title": "Collagen Support",
+        "text": "Centella supports the skin’s own collagen I and III"
+      },
+      {
+        "title": "Protective Layer",
+        "text": "A breathable gel limits moisture loss and comforts sensitised skin"
+      },
+      {
+        "title": "Antioxidant Care",
+        "text": "Ginkgo and ginseng protect and revive dull, tired skin"
+      }
+    ],
+    "howToUse": {
+      "timing": "On clean skin",
+      "steps": [
+        {
+          "title": "Apply",
+          "text": "A thin layer to clean skin, morning and evening"
+        },
+        {
+          "title": "After Treatments",
+          "text": "Following in-clinic treatments, use as your practitioner advises"
+        }
+      ],
+      "note": null
+    }
+  },
+  {
+    "n": 6,
+    "line": "AFACEZ",
+    "title": "Algae Cleanser for Dry & Sensitive Skin",
+    "packName": "Algae Cleanser For Dry and Sensitive Skin",
+    "tagline": "The Marine Comfort Cleanse — Premium Marine Hydration & Comfort Cleanser",
+    "facts": [
+      "Dry & sensitive skin",
+      "Face & eyes",
+      "With SEA PLASMA®"
+    ],
+    "forWho": "Dry, delicate and comfort-seeking skin",
+    "shortDescription": "A gentle marine-inspired cleanse that leaves skin feeling fresh, soft and comfortable.",
+    "currentUrl": "/product/algae-cleanser-for-dry-and-sensitive-skin-2/",
+    "keyIngredients": [
+      {
+        "name": "SEA PLASMA® & Marine Elastin",
+        "whatItDoes": "Lift away make-up, impurities and pollution while keeping skin supple"
+      },
+      {
+        "name": "Licorice, Comfrey & Aloe Vera",
+        "whatItDoes": "Calm redness and soothe reactive skin"
+      },
+      {
+        "name": "Beard Lichen (Usnea Barbata)",
+        "whatItDoes": "Helps maintain the skin’s natural microbial balance"
+      },
+      {
+        "name": "Vitamins B5 & E with Sorbitol",
+        "whatItDoes": "Support renewal, protect against free radicals and lock in moisture"
+      }
+    ],
+    "benefitsTitle": "Cleanse Without Compromise",
+    "benefits": [
+      {
+        "title": "Gentle Cleanse",
+        "text": "Removes make-up and impurities, even around the eyes"
+      },
+      {
+        "title": "Instant Comfort",
+        "text": "Calms redness and soothes reactive skin"
+      },
+      {
+        "title": "Moisture Lock",
+        "text": "Keeps skin soft and hydrated after every rinse"
+      },
+      {
+        "title": "Silky Texture",
+        "text": "A water-meets-milk formula that melts onto skin"
+      }
+    ],
+    "howToUse": {
+      "timing": "Morning and evening",
+      "steps": [
+        {
+          "title": "Prep",
+          "text": "A small amount on wet, warm cotton pads"
+        },
+        {
+          "title": "Cleanse",
+          "text": "Face and eye area, in gentle circular motions"
+        },
+        {
+          "title": "Remove",
+          "text": "With warm water or fresh wet cotton pads"
+        }
+      ],
+      "note": {
+        "label": "Made for",
+        "text": "Dry and sensitive skin — gentle enough for the delicate eye area"
+      }
+    }
+  },
+  {
+    "n": 7,
+    "line": "AFACEZ",
+    "title": "Algae Cleansing Emulsion",
+    "packName": "Algae Cleansing Emulsion",
+    "tagline": "The Clear-Balance Marine Cleanse — Premium Botanical Sebum-Balancing Cleansing Emulsion",
+    "facts": [
+      "Oily & combination skin",
+      "Daily cleanser",
+      "With SEA PLASMA®"
+    ],
+    "forWho": "Oily, combination and blemish-prone skin",
+    "shortDescription": "Cleanse away excess oil while keeping skin feeling balanced and comfortable.",
+    "currentUrl": "/product/algae-cleansing-emulsion/",
+    "keyIngredients": [
+      {
+        "name": "Soapbark (Quillaja)",
+        "whatItDoes": "Natural saponins that dissolve excess sebum and debris without stripping"
+      },
+      {
+        "name": "Apricot Kernel & Sweet Almond Oils",
+        "whatItDoes": "Essential fatty acids that replenish the barrier as you cleanse"
+      },
+      {
+        "name": "Marigold, Chamomile & Cucumber",
+        "whatItDoes": "Soothe breakouts and refresh tired skin"
+      },
+      {
+        "name": "SEA PLASMA® & Marine Elastin",
+        "whatItDoes": "With allantoin and glycerin: rebalance, keep pores looking firm and hold in moisture"
+      }
+    ],
+    "benefitsTitle": "Clear, Not Stripped.",
+    "benefits": [
+      {
+        "title": "Deep Pore Cleanse",
+        "text": "Dissolves oil and debris from congested pores"
+      },
+      {
+        "title": "Balanced Skin",
+        "text": "Helps prevent the rebound oiliness harsh cleansers cause"
+      },
+      {
+        "title": "No Tightness",
+        "text": "Nourishing oils protect the skin barrier as you wash"
+      },
+      {
+        "title": "Calming Care",
+        "text": "Marigold and chamomile soothe blemish-prone skin"
+      }
+    ],
+    "howToUse": {
+      "timing": "Morning and evening",
+      "steps": [
+        {
+          "title": "Apply",
+          "text": "A small amount to dry or slightly damp skin"
+        },
+        {
+          "title": "Massage",
+          "text": "Focus on oily areas and congested pores"
+        },
+        {
+          "title": "Rinse",
+          "text": "Rinse thoroughly with water"
+        }
+      ],
+      "note": {
+        "label": "Next step",
+        "text": "Follow with Sebum Equilibrating Emulsion for all-day oil control"
+      }
+    }
+  },
+  {
+    "n": 8,
+    "line": "AFACEZ",
+    "title": "Gentle Foam Cleanser",
+    "packName": "Gentle Foam Cleanser",
+    "tagline": null,
+    "facts": [
+      "Daily use",
+      "Foam cleanser",
+      "Algae therapy"
+    ],
+    "forWho": null,
+    "shortDescription": null,
+    "currentUrl": "/product/gentle-foam-cleanser/",
+    "keyIngredients": [],
+    "benefitsTitle": "Gentle Daily Cleanse",
+    "benefits": [
+      {
+        "title": "Airy Foam",
+        "text": "A soft, light foam for a gentle cleanse"
+      },
+      {
+        "title": "Lifts Impurities",
+        "text": "Removes everyday impurities from the skin"
+      },
+      {
+        "title": "Gentle Feel",
+        "text": "Leaves skin feeling clean, soft and fresh"
+      }
+    ],
+    "howToUse": {
+      "timing": "Morning and evening",
+      "steps": [
+        {
+          "title": "Dispense",
+          "text": "Pump the foam into your palm"
+        },
+        {
+          "title": "Massage",
+          "text": "Massage gently onto damp skin"
+        },
+        {
+          "title": "Rinse",
+          "text": "Rinse thoroughly with lukewarm water"
+        }
+      ],
+      "note": {
+        "label": "Daily ritual",
+        "text": "A gentle foam for everyday use, morning and evening"
+      }
+    }
+  },
+  {
+    "n": 9,
+    "line": "AZ",
+    "title": "Sebum Equilibrating Emulsion",
+    "packName": "Sebum Equilibrating Emulsion",
+    "tagline": "The Age-Defying Oil Balance — Luxury Sebum Control & Age-Defying Emulsion",
+    "facts": [
+      "Oily & combination skin",
+      "Matte finish",
+      "Age-defying care"
+    ],
+    "forWho": "Adults seeking oil control without giving up anti-aging skincare",
+    "shortDescription": "Control the shine—not your skin’s glow—with luxury age-defying care for oily skin.",
+    "currentUrl": "/product/sebum-equilibrating-emulsion/",
+    "keyIngredients": [
+      {
+        "name": "Phlorogine® & Zinc PCA",
+        "whatItDoes": "With yellow flag iris, help regulate oil at the gland without drying the skin"
+      },
+      {
+        "name": "Zinc DNA & Marine Collagen",
+        "whatItDoes": "Support skin structure to refine the look of pores"
+      },
+      {
+        "name": "Retinyl Palmitate (Vitamin A)",
+        "whatItDoes": "Supports cell renewal for smoother, firmer-looking skin"
+      },
+      {
+        "name": "Silica & Botanicals",
+        "whatItDoes": "Silica with soapwort, sage, aloe and licorice absorbs excess oil and calms breakouts"
+      }
+    ],
+    "benefitsTitle": "Regulate. Renew. Radiate.",
+    "benefits": [
+      {
+        "title": "Oil Control",
+        "text": "Regulates sebum at the source for less shine all day"
+      },
+      {
+        "title": "Refined Pores",
+        "text": "Smooths texture and minimises the look of pores"
+      },
+      {
+        "title": "Calmer Skin",
+        "text": "Soothes breakouts and reactive areas"
+      },
+      {
+        "title": "Lightweight Matte",
+        "text": "Absorbs fast and sits perfectly under make-up, for oily and combination skin"
+      }
+    ],
+    "howToUse": {
+      "timing": "Morning and evening",
+      "steps": [
+        {
+          "title": "Cleanse",
+          "text": "With the Algae Cleansing Emulsion"
+        },
+        {
+          "title": "Apply",
+          "text": "To clean skin, morning and evening"
+        }
+      ],
+      "note": {
+        "label": "Extra care",
+        "text": "Mix in your palm with Active Vitamin C-25% or Sebum Equilibrating Powder"
+      }
+    }
+  },
+  {
+    "n": 10,
+    "line": "AZ",
+    "title": "Sebum Equilibrating Cream",
+    "packName": "Sebum Equilibrating Cream",
+    "tagline": "The Clear-Skin Renewal Cream — Advanced Blemish-Balancing & Skin Renewal Cream",
+    "facts": [
+      "Oily & blemish-prone skin",
+      "Balancing cream",
+      "Oil-control complex"
+    ],
+    "forWho": "Adults with oily or blemish-prone skin seeking a cream format",
+    "shortDescription": "A targeted balancing cream for clearer-looking, calmer-feeling skin.",
+    "currentUrl": "/product/sebum-equilibrating-cream-2/",
+    "keyIngredients": [
+      {
+        "name": "Oleanolic Acid & NDGA",
+        "whatItDoes": "Key actives of the oil-control complex"
+      },
+      {
+        "name": "Ferment Complexes",
+        "whatItDoes": "Mineral & yeast ferments with piroctone olamine"
+      },
+      {
+        "name": "Calamine",
+        "whatItDoes": "Soothing care for the skin"
+      },
+      {
+        "name": "Palmitoyl Proline",
+        "whatItDoes": "Supports skin comfort"
+      }
+    ],
+    "benefitsTitle": "The Clear-Skin Renewal",
+    "benefits": [
+      {
+        "title": "Oil Balance",
+        "text": "Helps control excess oil for a fresher look"
+      },
+      {
+        "title": "Targets Imperfections",
+        "text": "Works on the look of blemishes at the source"
+      },
+      {
+        "title": "Calmer Feel",
+        "text": "Soothing care for blemish-prone skin"
+      },
+      {
+        "title": "Clearer Radiance",
+        "text": "For a visibly clearer, smoother, more radiant complexion"
+      }
+    ],
+    "howToUse": {
+      "timing": "As part of your daily routine",
+      "steps": [
+        {
+          "title": "Cleanse",
+          "text": "Start with freshly cleansed skin"
+        },
+        {
+          "title": "Apply",
+          "text": "Smooth a thin layer onto the face"
+        }
+      ],
+      "note": {
+        "label": "Extra care",
+        "text": "Mix in your palm with Sebum Equilibrating Powder or Active Vitamin C-25%"
+      }
+    }
+  },
+  {
+    "n": 11,
+    "line": "AFACEZ",
+    "title": "Sebum Equilibrating Powder",
+    "packName": "Sebum Equilibrating Powder",
+    "tagline": "The Precision Sebum Booster — Professional Calamine & Zinc Oil-Control Powder",
+    "facts": [
+      "Oily & combination skin",
+      "Professional booster",
+      "Calamine & zinc"
+    ],
+    "forWho": "Oily, combination and blemish-prone skin",
+    "shortDescription": "A precision powder booster to customize oil control exactly where it is needed.",
+    "currentUrl": "/product/sebum-equilibrating-powder/",
+    "keyIngredients": [
+      {
+        "name": "Calamine & Zinc Oxide",
+        "whatItDoes": "Calm blemishes, absorb excess oil and gently exfoliate"
+      },
+      {
+        "name": "Ascorbic Acid (Vitamin C)",
+        "whatItDoes": "Helps limit melanin at the blemish to prevent marks"
+      },
+      {
+        "name": "Silica & Magnesium Stearate",
+        "whatItDoes": "Mattify instantly and keep pores clear"
+      },
+      {
+        "name": "Water-Free Formula",
+        "whatItDoes": "100% active ingredients, no preservatives needed"
+      }
+    ],
+    "benefitsTitle": "Precision Oil Control",
+    "benefits": [
+      {
+        "title": "Spot Control",
+        "text": "Calms individual blemishes overnight"
+      },
+      {
+        "title": "Instant Matte",
+        "text": "Absorbs excess oil on contact"
+      },
+      {
+        "title": "Mark Defence",
+        "text": "Vitamin C helps prevent post-blemish marks"
+      }
+    ],
+    "howToUse": {
+      "timing": "Two ways to use, ideally in the evening",
+      "steps": [
+        {
+          "title": "Spot Treat",
+          "text": "Dab directly onto individual blemishes"
+        },
+        {
+          "title": "Zone Care",
+          "text": "Mix a small amount in your palm and apply to oily zones"
+        }
+      ],
+      "note": {
+        "label": "Mix it with",
+        "text": "Sebum Equilibrating Cream or Sebum Equilibrating Emulsion"
+      }
+    }
+  }
+]
