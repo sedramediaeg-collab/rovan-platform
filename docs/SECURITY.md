@@ -142,6 +142,9 @@ Blank = denied. Super-Admin-only: hard deletes, payment settings, admin users an
   personal fields while keeping financial records required by law.
 - Third parties receiving data: payment provider, carrier, email provider, analytics/ad platforms
   (consented), hosting — to be listed in the privacy policy.
+- Cross-border storage: encrypted backups are kept in Backblaze B2 (EU Central, D-9), outside the
+  UAE. The legal adviser must confirm this is allowed under PDPL cross-border transfer rules, or we
+  switch to a provider with a UAE region.
 - Incident response: detection (alerts), containment, assessment, notification as required by law,
   post-mortem. Contact person to be named by the client.
 
