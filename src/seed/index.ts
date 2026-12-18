@@ -121,6 +121,11 @@ const routines: { name: string; steps: { stepType: string; products: string[]; n
 ]
 
 async function seed() {
+  // Never touch production data from a script unless explicitly and deliberately allowed.
+  if (process.env.NODE_ENV === 'production' && process.env.SEED_ALLOW_PRODUCTION !== 'yes-i-have-a-backup') {
+    console.error('Refusing to seed in production. Set SEED_ALLOW_PRODUCTION=yes-i-have-a-backup after taking a backup.')
+    process.exit(1)
+  }
   const payload = await getPayload({ config })
   payload.logger.info('Seeding catalog…')
 

@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { catalogEditors } from '@/access/roles'
+import { superAdminOnly, catalogEditors } from '@/access/roles'
 import { moneyField } from '@/fields/money'
 
 /** A sellable size of a product (e.g. Gold Rejuvenate Serum 30 ml and 15 ml). */
@@ -10,7 +10,7 @@ export const Variants: CollectionConfig = {
     group: 'Catalog',
     defaultColumns: ['title', 'sku', 'price', 'active'],
   },
-  access: { read: () => true, create: catalogEditors, update: catalogEditors, delete: catalogEditors },
+  access: { read: () => true, create: catalogEditors, update: catalogEditors, delete: superAdminOnly },
   hooks: {
     beforeChange: [
       async ({ data, req }) => {

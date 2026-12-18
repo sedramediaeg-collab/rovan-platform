@@ -1,5 +1,5 @@
 import type { CollectionConfig } from 'payload'
-import { catalogEditors, publishedOrAdmin } from '@/access/roles'
+import { superAdminOnly, catalogEditors, publishedOrAdmin } from '@/access/roles'
 import { slugField } from '@/fields/slug'
 import { seoField } from '@/fields/seo'
 
@@ -7,7 +7,7 @@ import { seoField } from '@/fields/seo'
 export const Brands: CollectionConfig = {
   slug: 'brands',
   admin: { useAsTitle: 'name', group: 'Catalog', defaultColumns: ['name', 'status', 'sortOrder'] },
-  access: { read: publishedOrAdmin, create: catalogEditors, update: catalogEditors, delete: catalogEditors },
+  access: { read: publishedOrAdmin, create: catalogEditors, update: catalogEditors, delete: superAdminOnly },
   fields: [
     { name: 'name', type: 'text', required: true },
     slugField('name'),

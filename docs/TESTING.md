@@ -57,6 +57,9 @@ cart and checkout (customer informed) · refund greater than captured (rejected)
 | Date | Phase | Suite | Result | Notes |
 |---|---|---|---|---|
 | 2026-12-17 | Stack spike | Manual API checks on scaffold: anonymous create denied, draft hidden from public, variant cannot be activated without SKU/price, self-pairing rejected, marketing role cannot edit catalog or escalate own role, locale fallback | Passed (manual, not yet automated) | Spike code only |
+| 2026-12-18 | Security hardening PR | Vitest unit: audit diff (7), secure upload (5) | **12/12 passed** | `pnpm test` |
+| 2026-12-18 | Security hardening PR | Typecheck; migrations from an empty DB (3/3) + seed | Passed | `rovan_ci` database |
+| 2026-12-18 | Security hardening PR | Manual API: product edit writes one audit row with only the changed field, actor, truncated IP, request id; password change logged as `[changed]` with no hash/salt; audit log cannot be created, edited or deleted through the API even by Super Admin (403); anonymous read 403; anonymous product create 403; no CORS header for a foreign origin; security headers present on `/en` | Passed (manual) | Dev server; `unsafe-eval` appears in dev CSP only |
 | 2026-12-18 | Phase 2 | Vitest unit: API contracts (25), state machines (16), permission matrix (6) | **47/47 passed** | `pnpm test` on branch `phase-2/architecture-db` |
 | 2026-12-18 | Phase 2 spike | Money CHECK via `afterSchemaInit`: migration generated with the constraint; DB rejected `-1` and `12.5`, accepted `12500`; second `migrate:create` found no schema drift | Passed (manual, spike code discarded) | Basis for ADR-12 |
 | 2026-12-18 | Phase 2 (update) | Vitest unit after the phone change (any-country mobiles, +971 default) | **48/48 passed** | `pnpm test` |
