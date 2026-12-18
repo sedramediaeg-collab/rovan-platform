@@ -45,6 +45,7 @@ export default buildConfig({
   secret: process.env.PAYLOAD_SECRET,
   admin: {
     user: Users.slug,
+    avatar: 'default', // no Gravatar: avoids sending admin email hashes to a third party
     meta: { titleSuffix: ' — ROVAN Admin' },
     importMap: { baseDir: path.resolve(dirname) },
   },
