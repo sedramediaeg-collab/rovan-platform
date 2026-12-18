@@ -1,6 +1,6 @@
 # ROVAN — Project status and implementation plan
 
-Updated: 2026-12-18. **Current phase: 2 — Architecture & DB design (in review).** Phase 1 approved and merged 2026-12-18.
+Updated: 2026-12-18. **Current phase: 3 — UX/UI & design system (plan in review, see PHASE_3_PLAN.md).** Phases 1 and 2 approved and merged 2026-12-18.
 
 ## 1. Done
 - Discovery of the client brief, rovan.ae, design references; discovery report.
@@ -18,7 +18,7 @@ inputs arriving on time. They will be refined at the start of each phase.
 | Phase | Objective | Main deliverables | Depends on | Estimate |
 |---|---|---|---|---|
 | 1 Discovery & requirements | Shared understanding | This package, decisions D-1…D-18 | Agency review | **done** (approved 2026-12-18) |
-| 2 Architecture & DB design | Frozen schema and contracts | Final ERD, migrations plan, Zod contracts, ADRs approved | Phase 1 approval | **in review** |
+| 2 Architecture & DB design | Frozen schema and contracts | Final ERD, migrations plan, Zod contracts, ADRs approved | Phase 1 approval | **done** (merged 2026-12-18) |
 | 3 UX/UI & design system | Look and flows approved | Design tokens (Rovan palette, Grotesk + IBM Plex Sans, Arabic font pairing), components, key page designs EN + AR (home, listing, product, cart, checkout, account, admin dashboard home) | Font name/files, logo SVGs, hero photos | 2–3 weeks |
 | 4 Backend & core commerce | Working commerce engine | Catalog (en/ar), inventory, cart, pricing, checkout, orders, customers, promotions, fake payment/carrier adapters, tests | Phase 2; prices/SKUs for realistic tests | 4–5 weeks |
 | 5 Frontend & bilingual experience | Storefront | All pages EN + AR, RTL, search, account, tracking, SEO basics | Phases 3–4; Arabic content | 3–4 weeks |
