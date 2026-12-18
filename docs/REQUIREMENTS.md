@@ -65,7 +65,7 @@ Priority: **M** = must for launch, **S** = should, **C** = could / later.
 | ORD-3 | Separate order status, payment status and fulfilment status, each with history (who, when, note). | M | M |
 | ORD-4 | Admin: search, filter, view, confirm, cancel, refund (via provider where supported), notes, invoice PDF, CSV/Excel export. | M | M |
 | ORD-5 | Customer notifications by email for confirmed, shipped, delivered, cancelled, refunded. SMS/WhatsApp — **OPEN D-14**. | M | M |
-| PAY-1 | Provider-independent payment layer; hosted/tokenized payment pages only; signed webhooks; idempotent processing; reconciliation. Provider **OPEN D-2**. | M | M |
+| PAY-1 | Provider-independent payment layer; hosted/tokenized payment pages only; signed webhooks; idempotent processing; reconciliation. Provider: **Stripe** (D-2, decided 2026-12-18). | M | M |
 | SHP-1 | Manual shipping: zones by emirate/city/area, rates, free-shipping threshold, special fees, methods, manual carrier assignment, tracking number, status, notes, ETA, failed-delivery handling. | M | M |
 | SHP-2 | API shipping: modular carrier adapters with capability flags (rates, availability, create shipment, label, tracking, webhooks, cancel, returns). Carrier **OPEN D-4**. | M (architecture) / S (first adapter) | M, T |
 | SHP-3 | Admin chooses manual or integrated carrier **per order**. | M | M |
@@ -202,7 +202,7 @@ From the brief's own "pending" list and gaps found during discovery:
 | ID | Decision | Options | Recommendation | Blocks |
 |---|---|---|---|---|
 | D-1 | Languages | — | **Decided 2026-12-18: English + Arabic** (one Arabic, `ar`), both at launch. hreflang `en-AE`, `ar-AE`. Saudi Arabic can be added later as another locale. | — |
-| D-2 | Payment provider | Stripe (eligibility), Telr, Checkout.com, Amazon Payment Services, other | Decide on fees, settlement time, BNPL support, hosted page quality. Architecture supports any. | Phase 7 |
+| D-2 | Payment provider | — | **Decided 2026-12-18: Stripe** (available in the UAE, AED). Built through the existing `PaymentProvider` adapter in Phase 7, still the last integration. Hosted Stripe Checkout or the Payment Element keeps us in PCI SAQ A scope. COD (D-3) is separate from Stripe. The client should open and verify the Stripe UAE account early, because approval can take time. | Phase 7 |
 | D-3 | Cash on delivery | yes / no; fee; limit | Common in UAE; recommend yes with a configurable fee and max order value. | Checkout |
 | D-4 | Shipping carrier | Aramex, Quiq, iMile, Emirates Post, other | Start manual; add the contracted carrier's adapter. | Phase 7 |
 | D-5 | Visual direction | — | **Decided 2026-12-18: the client file** — Rovan palette (maroon, gold, cream, navy, aqua, per-product colours), heavy Grotesk headlines + IBM Plex Sans, rhode-style layout. Behance only for editorial composition. Headline font name and licence still pending from the client. | — |

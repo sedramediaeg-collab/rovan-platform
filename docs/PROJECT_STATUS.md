@@ -39,7 +39,7 @@ font, logo files, Arabic content, domain/DNS access.
 ## 4. Risks
 | Risk | Impact | Mitigation |
 |---|---|---|
-| Payment merchant approval takes weeks | Launch delay | Start D-2 now; build on fake adapter; COD as fallback |
+| Payment merchant approval takes weeks | Launch delay | Stripe chosen (D-2); client opens and verifies the Stripe UAE account now; build on a fake adapter; COD as fallback |
 | Arabic content late or machine-translated | Poor AR experience, brand risk | Translation owner named early; admin shows untranslated fields |
 | KVM 1 under-sized | Slow pages, outages during campaigns | Load test in Phase 9; KVM 2 upgrade after development, before go-live (D-7); Cloudflare |
 | Payload ecommerce plugin / Payload major updates | Rework | We don't depend on the beta plugin; pin versions; upgrade deliberately |

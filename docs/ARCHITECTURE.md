@@ -94,7 +94,7 @@ admin UI; business rules live in services and are called from hooks, API routes 
 | Search | PostgreSQL full-text + `pg_trgm` per locale | Small catalog; no extra service. | Meilisearch / Algolia (if catalog grows to thousands) |
 | Caching | Next.js data cache with tag revalidation on publish; CDN for static assets and images | Fast pages without stale prices: price/stock read uncached at cart and checkout. | Redis (later, multi-instance) |
 | File storage | S3-compatible object storage (recommend Cloudflare R2, D-8) via Payload storage adapter | Media survives server loss, cheap egress, signed URLs for private files (invoices). | VPS disk |
-| Payments | `PaymentProvider` interface + one adapter per provider using its **official SDK** | Provider not chosen (D-2). | — |
+| Payments | `PaymentProvider` interface + one adapter per provider using its **official SDK** | First adapter: Stripe (D-2, decided 2026-12-18); others can be added behind the same interface. | — |
 | Shipping | `ShippingCarrier` interface + manual mode | Carrier not chosen (D-4). | — |
 | Email | Provider behind `EmailSender` interface (Resend, Postmark or Amazon SES) | Deliverability, templates per locale. | — |
 | Analytics | First-party event table + consent-gated GTM/GA4/Meta/TikTok | Real business numbers independent of ad blockers; marketing tags only with consent. | GA4-only dashboard |
