@@ -51,3 +51,6 @@ export const publishedOrAdmin: Access = ({ req }) => {
 
 /** Catalog editors: product managers and store managers. */
 export const catalogEditors = allowRoles('product_manager', 'store_manager')
+
+/** Hard deletes: Super Admin only. Everyone else archives (status) instead. */
+export const superAdminOnly = allowRoles()

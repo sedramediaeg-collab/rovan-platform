@@ -1,6 +1,6 @@
 import { requiredInDefaultLocale } from '@/fields/requiredInDefaultLocale'
 import type { CollectionConfig } from 'payload'
-import { catalogEditors, publishedOrAdmin } from '@/access/roles'
+import { superAdminOnly, catalogEditors, publishedOrAdmin } from '@/access/roles'
 import { slugField } from '@/fields/slug'
 import { seoField } from '@/fields/seo'
 
@@ -25,7 +25,7 @@ export const Products: CollectionConfig = {
     defaultColumns: ['packName', 'line', 'status', 'featured', 'updatedAt'],
     listSearchableFields: ['packName', 'slug'],
   },
-  access: { read: publishedOrAdmin, create: catalogEditors, update: catalogEditors, delete: catalogEditors },
+  access: { read: publishedOrAdmin, create: catalogEditors, update: catalogEditors, delete: superAdminOnly },
   versions: { maxPerDoc: 25 },
   fields: [
     {

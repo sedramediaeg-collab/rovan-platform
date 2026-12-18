@@ -1,13 +1,13 @@
 import { requiredInDefaultLocale } from '@/fields/requiredInDefaultLocale'
 import type { CollectionConfig } from 'payload'
-import { catalogEditors, publishedOrAdmin } from '@/access/roles'
+import { superAdminOnly, catalogEditors, publishedOrAdmin } from '@/access/roles'
 import { slugField } from '@/fields/slug'
 
 /** Skincare routines from the brief (section 7): ordered steps that link to products. */
 export const Routines: CollectionConfig = {
   slug: 'routines',
   admin: { useAsTitle: 'name', group: 'Catalog', defaultColumns: ['name', 'status', 'sortOrder'] },
-  access: { read: publishedOrAdmin, create: catalogEditors, update: catalogEditors, delete: catalogEditors },
+  access: { read: publishedOrAdmin, create: catalogEditors, update: catalogEditors, delete: superAdminOnly },
   fields: [
     { name: 'name', type: 'text', localized: true, validate: requiredInDefaultLocale },
     slugField('name'),

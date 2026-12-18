@@ -16,6 +16,23 @@ import { Ingredients } from './collections/Ingredients'
 import { Products } from './collections/Products'
 import { Variants } from './collections/Variants'
 import { Routines } from './collections/Routines'
+import { AuditLogs } from './collections/AuditLogs'
+import { auditHooks } from './hooks/audit'
+import { MAX_UPLOAD_BYTES } from './hooks/secureUpload'
+import type { CollectionConfig } from 'payload'
+
+/** Adds audit logging to every collection that changes business data. */
+const withAudit = (c: CollectionConfig): CollectionConfig => ({
+  ...c,
+  hooks: {
+    ...c.hooks,
+    beforeChange: [...(c.hooks?.beforeChange ?? []), ...auditHooks.beforeChange],
+    afterChange: [...(c.hooks?.afterChange ?? []), ...auditHooks.afterChange],
+    afterDelete: [...(c.hooks?.afterDelete ?? []), ...auditHooks.afterDelete],
+  },
+})
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -24,7 +41,7 @@ if (!process.env.PAYLOAD_SECRET) throw new Error('PAYLOAD_SECRET is not set')
 if (!process.env.DATABASE_URL) throw new Error('DATABASE_URL is not set')
 
 export default buildConfig({
-  serverURL: process.env.NEXT_PUBLIC_SITE_URL,
+  serverURL: siteUrl,
   secret: process.env.PAYLOAD_SECRET,
   admin: {
     user: Users.slug,
@@ -41,7 +58,15 @@ export default buildConfig({
     defaultLocale: 'en',
     fallback: true,
   },
-  collections: [Users, Media, Brands, ProductLines, Categories, Ingredients, Products, Variants, Routines],
+  collections: [
+    ...[Users, Media, Brands, ProductLines, Categories, Ingredients, Products, Variants, Routines].map(withAudit),
+    AuditLogs,
+  ],
+  // Only our own origin may call the API with cookies.
+  cors: [siteUrl],
+  csrf: [siteUrl],
+  upload: { limits: { fileSize: MAX_UPLOAD_BYTES } },
+  debug: false,
   editor: lexicalEditor(),
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL, max: 10 },

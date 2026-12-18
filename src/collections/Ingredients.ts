@@ -1,11 +1,11 @@
 import type { CollectionConfig } from 'payload'
-import { catalogEditors } from '@/access/roles'
+import { superAdminOnly, catalogEditors } from '@/access/roles'
 import { slugField } from '@/fields/slug'
 
 export const Ingredients: CollectionConfig = {
   slug: 'ingredients',
   admin: { useAsTitle: 'name', group: 'Catalog' },
-  access: { read: () => true, create: catalogEditors, update: catalogEditors, delete: catalogEditors },
+  access: { read: () => true, create: catalogEditors, update: catalogEditors, delete: superAdminOnly },
   fields: [
     {
       name: 'name',
