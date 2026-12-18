@@ -1,6 +1,7 @@
 # ROVAN — Database design
 
-Status: **Phase 1 draft for review.** PostgreSQL 16.
+Status: **v1.0, frozen in Phase 2 (2026-12-18).** PostgreSQL 16. From here on, every schema change
+is a migration plus a PR that updates this file and says why.
 
 ## 1. Conventions
 - Tables and columns `snake_case`; tables plural. Primary keys `id` (`integer` identity for Payload
@@ -8,9 +9,9 @@ Status: **Phase 1 draft for review.** PostgreSQL 16.
 - Payload stores localized fields in `<table>_locales` (one row per locale), arrays in child tables,
   and relationships in `<table>_rels` with real foreign keys. Business-critical columns that need
   constraints are kept as **plain, non-localized columns** on the main table.
-- Money: **integer fils** (`bigint`, 100 = 1 AED) plus a `currency` `char(3)` column on financial
-  tables. Never `float`/`real`. Every money column has `CHECK (col >= 0)` (refunds and adjustments
-  are positive amounts with a direction column). Percentages as basis points (`integer`, 1500 = 15%).
+- Money: **integer fils** (100 = 1 AED) plus a `currency` column on financial tables. Never
+  `float`/`real`. Money columns end in `_fils`. Refunds and adjustments are positive amounts with a
+  direction column. Percentages as basis points (`integer`, 1500 = 15%). Physical type: see §2.1.
 - Time: `timestamptz` (UTC) for every timestamp; display in Asia/Dubai.
 - Soft delete: catalog and content are **archived** (`status = 'archived'`); orders, payments,
   refunds, movements and audit entries are **never deleted**.
@@ -74,6 +75,27 @@ erDiagram
 
 CMS tables (pages, homepage sections, banners, FAQs, stockists, redirects, site settings, tax
 settings, marketing tags) are standalone and reference `media`.
+
+Admin roles are a fixed list in code (§2.1), so `ROLES` and `ROLE_PERMISSIONS` in the diagram are
+not tables: `users.roles` holds the role names.
+
+## 2.1 Physical implementation (frozen in Phase 2)
+
+These decisions turn the logical design into what Payload and PostgreSQL actually create. Each one
+was checked against Payload 3.97 / `@payloadcms/db-postgres` before freezing.
+
+| Topic | Decision | Why |
+|---|---|---|
+| Money column type | Payload `number` fields are stored as `numeric`. Every money column gets `CHECK (col >= 0 AND col = trunc(col))` so it can only hold whole fils. Constraints are declared in `afterSchemaInit` (Drizzle `check`), so `payload migrate:create` writes them into migrations and keeps them in its snapshot. **Verified in a Phase 2 spike:** the generated migration contained the CHECK, the database rejected `-1` and `12.5`, accepted `12500`, and a second `migrate:create` found no drift. | `numeric` is exact, so no rounding errors; the CHECK gives the same guarantee as an integer column without fighting Payload's column mapping. Values stay far below 2^53, so JavaScript numbers are safe. |
+| Which tables are Payload collections | Everything an admin views or edits: catalog, media, customers, addresses, orders, order items, payments, refunds, shipments, tracking events, inventory levels, promotions, reviews, CMS, settings, audit log. | Admin UI, access control, versions and audit hooks for free. |
+| Which tables are plain SQL (Drizzle, `beforeSchemaInit` + hand-written migrations) | `carts`, `cart_items`, `stock_reservations`, `idempotency_keys`, `rate_limits`, `analytics_sessions`, `analytics_events` (monthly partitions), `analytics_daily`, `order_number_seq` (sequence), `invoice_counters`. | High write volume, partitioning or locking patterns that Payload can't express, and no admin editing. They are shown in the admin through read-only custom views. |
+| Delete protection | Payload creates foreign keys `ON DELETE SET NULL` by default. Instead of fighting that, protected tables get a `BEFORE DELETE` trigger that raises an error: `orders`, `order_items`, `payments`, `payment_events`, `refunds`, `invoices`, `inventory_movements`, `order_status_history`, `audit_logs`. Their Payload `delete` access is also `false`. | Two independent layers: the API refuses, and the database refuses even a mistaken SQL statement. |
+| Append-only tables | `BEFORE UPDATE` trigger raises on `inventory_movements`, `order_status_history`, `consents`, `audit_logs` (except setting `actor_id` to NULL), and `payment_events` (except `processed_at` and `error`). | History can't be rewritten. |
+| Admin roles | Six fixed roles stored in `users.roles` (Payload `select`, `hasMany`). Permissions are a matrix in code: `src/access/permissions.ts`, tested against SECURITY.md §4. No `roles` / `role_permissions` tables. | The client spec defines the six roles. A code matrix is reviewed in PRs and tested; editable roles can be added later if the client asks. |
+| Admin vs customer accounts | Admins stay in the `users` collection (Payload's admin auth). Customers are a separate `customers` auth collection with no admin access. | ADR-9. |
+| Locales | `en` and `ar` only (D-1). | Decided 2026-12-18. |
+| Order number | Postgres sequence starting at 100001, formatted `RVN-100001`. | No duplicates under concurrency. |
+| IDs | Payload `serial` integer ids for collections; `bigint` identity for `analytics_events`; random tokens (not ids) for anything a customer holds (cart, confirmation, reset). | Ids are never used as secrets. |
 
 ## 3. Tables
 
@@ -169,10 +191,7 @@ WhatsApp, social, footer), `tax_settings` (enabled, rate_bp, prices_include_tax,
 ### 3.10 Admin, security, operations
 | Table | Key columns | Constraints and indexes |
 |---|---|---|
-| `admin_users` (auth) | email, name, mfa_secret (encrypted), mfa_enabled, last_login_at, disabled | UQ lower(email) |
-| `roles` | name, description, is_system | UQ name |
-| `role_permissions` | role_id, permission (e.g. `orders.refund`) | UQ (role_id, permission) |
-| `admin_users_roles` | admin_user_id, role_id | UQ pair |
+| `users` (admin auth) | email, name, roles (fixed list, §2.1), mfa_secret (encrypted), mfa_enabled, last_login_at, disabled | UQ lower(email); admins are disabled, never deleted |
 | `audit_logs` | actor_id, actor_email, action, resource, resource_id, changes (JSONB, secrets stripped), request_id, ip_truncated, created_at | append-only; IX (resource, resource_id), IX created_at |
 | `notifications` | channel, template, locale, to_hash, order_id, status, provider_message_id, error, created_at, sent_at | IX (status, created_at) |
 | `rate_limits` | key, window_start, count | UQ (key, window_start); pruned hourly |
@@ -187,23 +206,36 @@ WhatsApp, social, footer), `tax_settings` (enabled, rate_bp, prices_include_tax,
 
 ## 4. Order, payment and fulfilment states
 
+Frozen in Phase 2. The source of truth is `src/modules/orders/stateMachine.ts`, which also says
+**who** may make each move (`system`, `admin`, `customer`); tests check that terminal states have
+no exits and every state is reachable. Refunds are a **payment** status, not an order status.
+
+**Order status**
 ```mermaid
 stateDiagram-v2
   [*] --> pending_payment
-  pending_payment --> paid: verified payment
-  pending_payment --> cancelled: failed / expired / customer cancelled
-  pending_payment --> confirmed: COD order accepted by admin
+  pending_payment --> paid: system only, verified provider event
+  pending_payment --> confirmed: admin accepts a COD order
+  pending_payment --> cancelled: failed / expired / customer or admin cancel
   paid --> processing
   processing --> confirmed
-  confirmed --> shipped
+  confirmed --> shipped: first shipment created
   shipped --> delivered
-  paid --> cancelled: with refund
-  processing --> cancelled: with refund
-  confirmed --> cancelled: with refund
-  delivered --> refunded: full refund
-  delivered --> partially_refunded
-  partially_refunded --> refunded
+  paid --> cancelled: admin, refund required
+  processing --> cancelled: admin
+  confirmed --> cancelled: admin
 ```
+
+**Payment status:** `unpaid` or `cod_due` → `authorized` / `paid` / `failed` → `partially_refunded` →
+`refunded`; `cod_due` → `cod_collected`; `voided` for cancelled unpaid orders. Only the system (a
+verified provider event) can set `paid` on a card payment; only an admin can mark COD collected.
+
+**Fulfilment status:** `unfulfilled` → `partially_shipped` / `shipped` → `delivered` or
+`delivery_failed` (re-attempt or `returned`); `cancelled` if nothing shipped.
+
+**Shipment status** (per shipment): `pending` → `label_created` → `picked_up` → `in_transit` →
+`out_for_delivery` → `delivered`, with `failed`, `returned` and `cancelled`. Carrier adapters map
+their own codes onto these.
 
 Transitions are allowed only through the orders service; every transition writes
 `order_status_history` in the same transaction. Invariants checked by tests and DB triggers:
@@ -239,6 +271,21 @@ before adding more indexes.
   release that stops using it, so the previous app version can still run during rollback.
 - Each migration has a `down`; destructive `down`s are documented and require a fresh backup.
 - CI runs all migrations from an empty database and against a copy of the previous schema.
+
+### 7.1 Migration plan from the current scaffold (runs in Phase 4)
+There is no production data yet, so these can be ordinary migrations. They run in this order, each in
+its own PR:
+1. **Locales:** `en` / `ar-AE` / `ar-SA` → `en` / `ar`. Copy any `ar-AE` rows to `ar` (`ar-SA` rows
+   are dropped; they only hold test data), then change the `_locales` enum.
+2. **Roles:** add `marketing_manager` and `analytics_viewer`; existing `marketing_viewer` users become
+   `analytics_viewer`; remove `marketing_viewer`. Switch access functions to `src/access/permissions.ts`.
+3. **Money:** `variants.price` / `compare_at_price` → `price_fils` / `compare_at_fils` with the CHECKs
+   from §2.1 (expand: add new columns, copy, switch code; contract: drop old columns next release).
+   Variant rules: `compare_at_fils > price_fils`, active ⇒ SKU + price, one default per product.
+4. **Protection triggers** (§2.1) as one hand-written migration with tests that try to delete and
+   update protected rows.
+5. **New collections and tables** module by module: inventory, customers, carts, orders, payments,
+   shipping, promotions, CMS, analytics.
 
 ## 8. Data retention (proposed — needs legal confirmation, see SECURITY.md)
 | Data | Retention |

@@ -18,9 +18,10 @@ claim the system is secure; verification happens in Phase 9 and continuously.
 | Enumeration | generic messages for login, reset, register | same |
 
 ## 2. Authorization model
-- **Permission-based RBAC.** Roles are sets of permissions (`role_permissions`); access functions in
-  every collection and custom endpoint check a permission, never a role name. Super Admin can create
-  custom roles from the permission list.
+- **Permission-based RBAC.** Roles are sets of permissions; access functions in every collection and
+  custom endpoint check a permission, never a role name. The six roles and their permissions are
+  fixed in code (`src/access/permissions.ts`, ADR-13, frozen in Phase 2) and tested against the
+  matrix in §4. Decided 2026-12-18: fixed roles at launch; a custom-role screen can be added after launch.
 - **Field-level** access for sensitive fields (cost/financial fields, roles, MFA secrets, order
   totals and statuses are read-only — changed only through service endpoints).
 - **Ownership** for customers: every query is scoped by `customer_id = session.customerId`; order
@@ -56,7 +57,7 @@ claim the system is secure; verification happens in Phase 9 and continuously.
 | orders.read | ✓ | | ✓ | | aggregated only |
 | orders.update_status / note | ✓ | | ✓ | | |
 | orders.cancel | ✓ | | ✓ | | |
-| payments.refund | ✓ | | (configurable, off by default) | | |
+| payments.refund | ✓ | | off unless Super Admin enables it (decided 2026-12-18) | | |
 | shipping.manage | ✓ | | ✓ | | |
 | shipping.configure (zones/rates/providers) | ✓ | | | | |
 | customers.read (PII) | ✓ | | ✓ | | |
