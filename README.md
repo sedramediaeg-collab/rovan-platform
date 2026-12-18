@@ -1,7 +1,7 @@
 # ROVAN platform
 
 E-commerce website, admin dashboard and CMS for Rovan Cosmetics (rovan.ae).
-Stack: Next.js 16, Payload CMS 3, PostgreSQL. See the architecture spec in the project docs.
+Stack: Next.js 16, Payload CMS 3, PostgreSQL. Architecture and requirements: see [`docs/`](docs/README.md).
 
 ## Local setup
 
