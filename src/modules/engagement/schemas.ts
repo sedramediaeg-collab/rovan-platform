@@ -1,12 +1,12 @@
 import { z } from 'zod'
-import { Email, Fils, Id, Locale, RequiredText, Text, UaeMobile } from '../common/schemas'
+import { Email, Fils, Id, Locale, RequiredText, Text, Phone } from '../common/schemas'
 
 export const NewsletterSignup = z.strictObject({ email: Email, locale: Locale, consent: z.literal(true) })
 
 export const ContactMessage = z.strictObject({
   name: RequiredText(120),
   email: Email,
-  phone: UaeMobile.optional(),
+  phone: Phone.optional(),
   message: RequiredText(4000),
   /** Honeypot: hidden field that people leave empty. Anything here is treated as spam. */
   website: z.string().max(0).optional(),

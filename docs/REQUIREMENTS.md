@@ -49,7 +49,7 @@ Priority: **M** = must for launch, **S** = should, **C** = could / later.
 | CHK-3 | Promo codes: percentage, fixed, free shipping; product / category / brand scope; minimum order; dates; usage limits. | M | M |
 | CHK-4 | Shipping estimate in cart from emirate/area. | S | M |
 | CHK-5 | Guest checkout; registration optional, offered after the order. | M | M |
-| CHK-6 | Fields: name, email, UAE mobile (+971 validation), emirate, city, area, street/building/apartment, landmark, delivery instructions. | M | M |
+| CHK-6 | Fields: name, email, mobile number (any country, stored as E.164; +971 is the default when no country code is typed; decided 2026-12-18), emirate, city, area, street/building/apartment, landmark, delivery instructions. | M | M |
 | CHK-7 | Delivery method selection with fee and ETA shown before payment. | M | M |
 | CHK-8 | Payment methods from the configured provider(s); cash on delivery if enabled — **OPEN D-3**. | M | M, B |
 | CHK-9 | All totals (items, discounts, shipping, VAT, grand total) calculated on the server; client values ignored. | M | E |

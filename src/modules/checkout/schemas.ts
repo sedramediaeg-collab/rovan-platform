@@ -1,12 +1,12 @@
 import { z } from 'zod'
-import { Email, Emirate, Fils, IdempotencyKey, Locale, RequiredText, Text, UaeMobile } from '../common/schemas'
+import { Email, Emirate, Fils, IdempotencyKey, Locale, RequiredText, Text, Phone } from '../common/schemas'
 
 /** Method codes come from configuration (delivery methods, enabled payment adapters), not from code. */
 const MethodCode = z.string().min(2).max(40).regex(/^[a-z0-9_]+$/)
 
 export const Address = z.strictObject({
   fullName: RequiredText(120),
-  phone: UaeMobile,
+  phone: Phone,
   emirate: Emirate,
   city: RequiredText(80),
   area: RequiredText(80),

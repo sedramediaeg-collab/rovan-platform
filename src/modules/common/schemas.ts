@@ -4,6 +4,7 @@
  * strict: unknown keys are rejected, which blocks mass assignment.
  */
 import { z } from 'zod'
+import { parsePhoneNumberFromString } from 'libphonenumber-js/mobile'
 
 export const LOCALES = ['en', 'ar'] as const
 export const Locale = z.enum(LOCALES)
@@ -30,19 +31,26 @@ export const Email = z
   .transform((s) => s.toLowerCase())
   .pipe(z.email())
 
+export const DEFAULT_PHONE_COUNTRY = 'AE' as const
+
 /**
- * UAE mobile number (REQUIREMENTS CHK-6). Accepts +971 / 00971 / 0 / bare prefixes, spaces,
- * dashes and Arabic-Indic digits; outputs E.164 (+9715XXXXXXXX).
- * Mobile prefixes: 50, 52, 54, 55, 56, 58.
+ * Mobile phone number, any country, stored as E.164 (decided 2026-12-18: customers may have
+ * foreign numbers). Numbers typed without a country code are read as UAE (+971). Accepts spaces,
+ * dashes, a 00 prefix and Arabic-Indic digits. Uses libphonenumber's mobile metadata, so only
+ * numbers that are valid mobiles for their country pass.
  */
-export const UaeMobile = z
+export const Phone = z
   .string()
   .max(32)
-  .transform((s) => normalizeDigits(s).replace(/[\s\-().]/g, ''))
-  .transform((s) => s.replace(/^(?:\+971|00971|971|0)/, ''))
-  .refine((s) => /^5[024568]\d{7}$/.test(s), 'Enter a UAE mobile number')
-  .transform((s) => `+971${s}`)
-
+  .transform((s) => normalizeDigits(s).replace(/[\s\-().]/g, '').replace(/^00/, '+'))
+  .transform((s, ctx) => {
+    const n = parsePhoneNumberFromString(s, DEFAULT_PHONE_COUNTRY)
+    if (!n || !n.isValid()) {
+      ctx.addIssue({ code: 'custom', message: 'Enter a valid mobile number' })
+      return z.NEVER
+    }
+    return n.number // E.164
+  })
 export const EMIRATES = ['abu_dhabi', 'dubai', 'sharjah', 'ajman', 'umm_al_quwain', 'ras_al_khaimah', 'fujairah'] as const
 export const Emirate = z.enum(EMIRATES)
 

@@ -1,5 +1,5 @@
 import { z } from 'zod'
-import { Email, Locale, RequiredText, UaeMobile } from '../common/schemas'
+import { Email, Locale, RequiredText, Phone } from '../common/schemas'
 import { OrderNumber } from '../checkout/schemas'
 
 /** Customer password policy (SECURITY.md §1): ≥ 10 chars; breached-password check runs in the service. */
@@ -12,7 +12,7 @@ export const Register = z.strictObject({
   password: CustomerPassword,
   firstName: RequiredText(60),
   lastName: RequiredText(60),
-  phone: UaeMobile.optional(),
+  phone: Phone.optional(),
   locale: Locale,
   marketingOptIn: z.boolean().default(false),
 })
@@ -30,7 +30,7 @@ export const UpdateProfile = z
   .strictObject({
     firstName: RequiredText(60),
     lastName: RequiredText(60),
-    phone: UaeMobile.nullable(),
+    phone: Phone.nullable(),
     locale: Locale,
     marketingOptIn: z.boolean(),
   })
@@ -41,5 +41,5 @@ export const DeleteAccount = z.strictObject({ password: z.string().min(1).max(12
 /** POST /api/store/orders/track — public, rate-limited, generic not-found. */
 export const TrackOrder = z.strictObject({
   orderNumber: OrderNumber,
-  emailOrPhone: z.union([Email, UaeMobile]),
+  emailOrPhone: z.union([Email, Phone]),
 })

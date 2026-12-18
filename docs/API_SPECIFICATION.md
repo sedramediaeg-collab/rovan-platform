@@ -116,7 +116,7 @@ and generate an OpenAPI document (`/api/store/openapi.json`, admin-only in produ
 Frozen in Phase 2 (unit tests in `tests/unit/contracts.test.ts`):
 | Module | Schemas |
 |---|---|
-| `common` | `Locale` (`en`/`ar`), `Fils`, `Money`, `Email` (trimmed, lower-cased), `UaeMobile` (accepts +971/00971/0 prefixes, spaces and Arabic-Indic digits; returns E.164), `Emirate` (7 emirates), `Text`, `IdempotencyKey`, `Pagination`, error codes with their HTTP status |
+| `common` | `Locale` (`en`/`ar`), `Fils`, `Money`, `Email` (trimmed, lower-cased), `Phone` (any country's mobile, E.164; numbers without a country code are read as UAE +971; accepts 00 prefix, spaces and Arabic-Indic digits), `Emirate` (7 emirates), `Text`, `IdempotencyKey`, `Pagination`, error codes with their HTTP status |
 | `catalog` | `ListProductsQuery`, `SearchQuery` |
 | `cart` | `AddCartItem`, `UpdateCartItem` (qty 0–20), `ApplyPromo`, `ShippingEstimate`, `CartToken` |
 | `checkout` | `Address`, `CheckoutRequest`, `CheckoutResponse` (https-only redirects), `ConfirmationToken`, `OrderNumber` |

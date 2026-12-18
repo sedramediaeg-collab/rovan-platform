@@ -119,7 +119,7 @@ admin UI; business rules live in services and are called from hooks, API routes 
 | ADR-10 | First-party analytics events, monthly partitions, 13-month raw retention, daily aggregates kept | Approved (2026-12-18, Phase 1) |
 | ADR-11 | Deploy as Docker Compose on the client's VPS; images built in CI | Approved (2026-12-18, Phase 1) |
 | ADR-12 | Money stored in Payload `number` (`numeric`) columns holding whole fils, guarded by `CHECK (col >= 0 AND col = trunc(col))` declared in `afterSchemaInit` (verified in a spike) | Proposed (Phase 2) |
-| ADR-13 | Six fixed admin roles; permission matrix in code (`src/access/permissions.ts`) with tests; no role tables | Proposed (Phase 2) |
+| ADR-13 | Six fixed admin roles at launch; permission matrix in code (`src/access/permissions.ts`) with tests; no role tables. A custom-role screen can be added after launch | Approved (2026-12-18) |
 | ADR-14 | High-volume or lock-heavy tables (carts, reservations, idempotency, rate limits, analytics) are plain SQL tables, not Payload collections | Proposed (Phase 2) |
 | ADR-15 | Database triggers block deletes on financial/history tables and updates on append-only tables, on top of API access rules | Proposed (Phase 2) |
 | ADR-16 | API contracts as Zod schemas in `src/modules/*/schemas.ts` (strict objects, unknown keys rejected); state machines in `src/modules/orders/stateMachine.ts` | Proposed (Phase 2) |

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { Email, ERROR_CODES, ERROR_HTTP_STATUS, normalizeDigits, UaeMobile } from '@/modules/common/schemas'
+import { Email, ERROR_CODES, ERROR_HTTP_STATUS, normalizeDigits, Phone } from '@/modules/common/schemas'
 import { ListProductsQuery, SearchQuery } from '@/modules/catalog/schemas'
 import { AddCartItem, ApplyPromo, UpdateCartItem } from '@/modules/cart/schemas'
 import { CheckoutRequest, CheckoutResponse, OrderNumber } from '@/modules/checkout/schemas'
@@ -29,14 +29,19 @@ const checkout = {
 }
 
 describe('common', () => {
-  it('normalizes UAE mobiles in every common format to E.164', () => {
+  it('reads numbers without a country code as UAE and returns E.164', () => {
     for (const input of ['+971501234567', '00971501234567', '0501234567', '501234567', '050-123 4567', '٠٥٠١٢٣٤٥٦٧', '۰۵۰۱۲۳۴۵۶۷']) {
-      expect(UaeMobile.parse(input)).toBe('+971501234567')
+      expect(Phone.parse(input)).toBe('+971501234567')
     }
   })
-  it('rejects landlines, foreign and malformed numbers', () => {
-    for (const input of ['042345678', '+966501234567', '05012345', '0511234567', 'abc']) {
-      expect(UaeMobile.safeParse(input).success).toBe(false)
+  it('accepts foreign mobiles with a country code', () => {
+    expect(Phone.parse('+966 50 123 4567')).toBe('+966501234567') // Saudi Arabia
+    expect(Phone.parse('0020 100 123 4567')).toBe('+201001234567') // Egypt
+    expect(Phone.parse('+44 7400 123456')).toBe('+447400123456') // UK
+  })
+  it('rejects landlines, too-short and malformed numbers', () => {
+    for (const input of ['042345678', '+97142345678', '05012345', '+9665', 'abc', '']) {
+      expect(Phone.safeParse(input).success).toBe(false)
     }
   })
   it('converts Arabic-Indic digits', () => {
