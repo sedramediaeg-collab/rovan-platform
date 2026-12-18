@@ -1,0 +1,88 @@
+/*
+ * ROVAN design tokens — Phase 3, step 3.1 (draft for review).
+ * Palette from the client brief. Contrast notes in docs/PHASE_3_PLAN.md §5.
+ * Use logical properties (margin-inline, padding-block…) everywhere so RTL is native.
+ */
+:root {
+  /* Brand palette (client file) */
+  --rv-maroon: #572828;
+  --rv-gold: #975f22;
+  --rv-cream: #f5eee2;
+  --rv-navy: #14234f;
+  --rv-aqua: #2e8bc4; /* large text, icons, decoration only */
+  --rv-aqua-text: #1d5e86; /* aqua shade that passes AA for small text and links */
+  --rv-white: #ffffff;
+
+  /* Neutrals derived from the palette */
+  --rv-ink: #2a1a1a;
+  --rv-ink-muted: #6b5a55;
+  --rv-line: #e4d9c8;
+  --rv-surface: var(--rv-cream);
+  --rv-surface-raised: #fbf7f0;
+
+  /* Semantic */
+  --rv-text: var(--rv-ink);
+  --rv-text-muted: var(--rv-ink-muted);
+  --rv-accent: var(--rv-maroon);
+  --rv-link: var(--rv-aqua-text);
+  --rv-price: var(--rv-gold);
+  --rv-focus: var(--rv-navy);
+  --rv-success: #2f6b3a;
+  --rv-danger: #9b1c1c;
+
+  /* Per-product theme (set inline on a product card/page from colorTheme) */
+  --product-accent: var(--rv-gold);
+  --product-deep: var(--rv-maroon);
+  --product-tint: var(--rv-surface-raised);
+
+  /* Type: font families are set on the element that carries the next/font variables (see .rv-root) */
+  --rv-text-xs: 0.75rem;
+  --rv-text-sm: 0.875rem;
+  --rv-text-md: 1rem;
+  --rv-text-lg: 1.25rem;
+  --rv-text-xl: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --rv-text-2xl: clamp(2rem, 1.4rem + 2.5vw, 3.5rem);
+  --rv-text-3xl: clamp(2.75rem, 1.6rem + 5vw, 6rem);
+
+  /* Space (4px grid) */
+  --rv-space-1: 0.25rem;
+  --rv-space-2: 0.5rem;
+  --rv-space-3: 0.75rem;
+  --rv-space-4: 1rem;
+  --rv-space-6: 1.5rem;
+  --rv-space-8: 2rem;
+  --rv-space-12: 3rem;
+  --rv-space-16: 4rem;
+  --rv-space-24: 6rem;
+
+  --rv-radius-sm: 4px;
+  --rv-radius-md: 10px;
+  --rv-radius-lg: 20px;
+  --rv-radius-pill: 999px;
+
+  --rv-shadow-card: 0 1px 2px rgb(42 26 26 / 0.06), 0 8px 24px rgb(42 26 26 / 0.06);
+  --rv-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --rv-duration: 220ms;
+
+  /* Breakpoints (reference): sm 640, md 768, lg 1024, xl 1280 */
+}
+
+[dir='rtl'] {
+  /* Arabic text needs a little more line height */
+  --rv-leading-body: 1.8;
+}
+:root {
+  --rv-leading-body: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rv-duration: 0ms;
+  }
+}
+
+/* Put on the element that receives the next/font class names, so the variables resolve there. */
+.rv-root {
+  --rv-font-display: var(--font-display), 'Arial Black', sans-serif;
+  --rv-font-body: var(--font-body), system-ui, sans-serif;
+}
