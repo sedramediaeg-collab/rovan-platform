@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 import { catalogEditors, allowRoles } from '@/access/roles'
+import { secureUpload } from '@/hooks/secureUpload'
 
 export const Media: CollectionConfig = {
   slug: 'media',
@@ -8,8 +9,9 @@ export const Media: CollectionConfig = {
     read: () => true,
     create: allowRoles('product_manager', 'store_manager', 'marketing_viewer'),
     update: catalogEditors,
-    delete: allowRoles('store_manager'),
+    delete: allowRoles(),
   },
+  hooks: { beforeOperation: [secureUpload] },
   upload: {
     mimeTypes: ['image/png', 'image/jpeg', 'image/webp', 'image/avif', 'image/svg+xml', 'video/mp4'],
     imageSizes: [
