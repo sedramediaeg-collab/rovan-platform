@@ -1,6 +1,6 @@
 # ROVAN — Payment integration design
 
-Status: **Phase 1 draft for review.** Provider **not selected** (decision D-2). Nothing here assumes
+Status: **Phase 1 draft for review.** Provider **Stripe**, decided 2026-12-18 (D-2); integrated last, in Phase 7. Nothing here assumes
 a specific provider; each adapter will be written from that provider's official documentation and SDK.
 
 ## 1. Goals

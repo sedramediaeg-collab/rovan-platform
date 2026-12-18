@@ -1,6 +1,6 @@
 # ROVAN documentation
 
-Phase 1 architecture package (for review and approval before development):
+Phase 1 architecture package (approved 2026-12-18; schema and API frozen in Phase 2):
 
 | # | Deliverable | Document |
 |---|---|---|
@@ -24,3 +24,4 @@ Phase 1 architecture package (for review and approval before development):
 | 18 | Phases and dependencies | [PROJECT_STATUS.md](PROJECT_STATUS.md) |
 | — | Missing information and client decisions | [REQUIREMENTS.md](REQUIREMENTS.md) §5–6 |
 | — | Engineering standards | [ENGINEERING_STANDARDS.md](ENGINEERING_STANDARDS.md) |
+| — | Phase 3 design plan | [PHASE_3_PLAN.md](PHASE_3_PLAN.md) |

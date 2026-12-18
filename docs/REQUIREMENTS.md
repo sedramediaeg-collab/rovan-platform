@@ -65,7 +65,7 @@ Priority: **M** = must for launch, **S** = should, **C** = could / later.
 | ORD-3 | Separate order status, payment status and fulfilment status, each with history (who, when, note). | M | M |
 | ORD-4 | Admin: search, filter, view, confirm, cancel, refund (via provider where supported), notes, invoice PDF, CSV/Excel export. | M | M |
 | ORD-5 | Customer notifications by email for confirmed, shipped, delivered, cancelled, refunded. SMS/WhatsApp — **OPEN D-14**. | M | M |
-| PAY-1 | Provider-independent payment layer; hosted/tokenized payment pages only; signed webhooks; idempotent processing; reconciliation. Provider **OPEN D-2**. | M | M |
+| PAY-1 | Provider-independent payment layer; hosted/tokenized payment pages only; signed webhooks; idempotent processing; reconciliation. Provider: **Stripe** (D-2, decided 2026-12-18). | M | M |
 | SHP-1 | Manual shipping: zones by emirate/city/area, rates, free-shipping threshold, special fees, methods, manual carrier assignment, tracking number, status, notes, ETA, failed-delivery handling. | M | M |
 | SHP-2 | API shipping: modular carrier adapters with capability flags (rates, availability, create shipment, label, tracking, webhooks, cancel, returns). Carrier **OPEN D-4**. | M (architecture) / S (first adapter) | M, T |
 | SHP-3 | Admin chooses manual or integrated carrier **per order**. | M | M |
@@ -202,11 +202,11 @@ From the brief's own "pending" list and gaps found during discovery:
 | ID | Decision | Options | Recommendation | Blocks |
 |---|---|---|---|---|
 | D-1 | Languages | — | **Decided 2026-12-18: English + Arabic** (one Arabic, `ar`), both at launch. hreflang `en-AE`, `ar-AE`. Saudi Arabic can be added later as another locale. | — |
-| D-2 | Payment provider | Stripe (eligibility), Telr, Checkout.com, Amazon Payment Services, other | Decide on fees, settlement time, BNPL support, hosted page quality. Architecture supports any. | Phase 7 |
+| D-2 | Payment provider | — | **Decided 2026-12-18: Stripe** (available in the UAE, AED). Built through the existing `PaymentProvider` adapter in Phase 7, still the last integration. Hosted Stripe Checkout or the Payment Element keeps us in PCI SAQ A scope. COD (D-3) is separate from Stripe. The client should open and verify the Stripe UAE account early, because approval can take time. | Phase 7 |
 | D-3 | Cash on delivery | yes / no; fee; limit | Common in UAE; recommend yes with a configurable fee and max order value. | Checkout |
 | D-4 | Shipping carrier | Aramex, Quiq, iMile, Emirates Post, other | Start manual; add the contracted carrier's adapter. | Phase 7 |
 | D-5 | Visual direction | — | **Decided 2026-12-18: the client file** — Rovan palette (maroon, gold, cream, navy, aqua, per-product colours), heavy Grotesk headlines + IBM Plex Sans, rhode-style layout. Behance only for editorial composition. Headline font name and licence still pending from the client. | — |
-| D-6 | VAT | registered? rate? prices inclusive? | Configurable; need TRN and treatment. | Invoices |
+| D-6 | VAT | — | **Decided 2026-12-18: prices are entered and shown excluding VAT; VAT is added on top at checkout.** The client's VAT registration is in progress, so VAT stays switched off until the TRN arrives; rate and TRN are settings, not code. Invoices show net, VAT and total once enabled. | Invoices |
 | D-7 | Hosting | — | **Decided 2026-12-18:** all development and staging run on the current Hostinger VPS KVM 1. The KVM 2 upgrade happens **after development is fully finished**, as part of Phase 10, before production goes live. The Phase 9 load test confirms whether it is needed. See DEPLOYMENT.md §3. | — |
 | D-8 | Media storage | VPS disk vs S3-compatible (Cloudflare R2) | R2: off-server, cheap, CDN-friendly, survives a server loss. | Phase 4 |
 | D-9 | Off-site backup location | — | **Decided 2026-12-18 (left to us by Sedra): Backblaze B2**, EU Central region, with Object Lock, client-side encryption, plus Hostinger VPS snapshots as a second layer. Reasons in BACKUP_RECOVERY.md §2.1. The B2 account should be owned by the client or Sedra, not the developer. | — |
