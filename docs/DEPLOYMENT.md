@@ -30,8 +30,11 @@ log rotation; the database port is not published.
 | Production alone | Works at launch traffic if builds happen in CI and Postgres is tuned (`shared_buffers` 512 MB) | Comfortable, headroom for campaigns |
 | Production + staging | Too tight (two app instances + two DBs) | Feasible |
 | Other workloads already on the VPS (28% RAM in use) | Risky — need to know what else runs there | Safer |
-Recommendation: **KVM 2 before launch**, or staging on a separate small VPS. Measure under a load
-test in Phase 9 before deciding.
+**Decided 2026-12-18 (D-7):** development and staging stay on KVM 1 for the whole build (only
+staging runs there until go-live, so there is no production + staging contention). The KVM 2 upgrade
+is done after development is fully finished, in Phase 10, before production goes live. The Phase 9
+load test on KVM 1 tells us whether the upgrade is required; if production launches on KVM 1,
+staging must move off the server or be stopped.
 
 ## 4. CI/CD (GitHub Actions)
 On pull request: install → typecheck → lint → unit + integration tests (Postgres service) → build →

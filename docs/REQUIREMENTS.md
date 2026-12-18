@@ -207,9 +207,9 @@ From the brief's own "pending" list and gaps found during discovery:
 | D-4 | Shipping carrier | Aramex, Quiq, iMile, Emirates Post, other | Start manual; add the contracted carrier's adapter. | Phase 7 |
 | D-5 | Visual direction | — | **Decided 2026-12-18: the client file** — Rovan palette (maroon, gold, cream, navy, aqua, per-product colours), heavy Grotesk headlines + IBM Plex Sans, rhode-style layout. Behance only for editorial composition. Headline font name and licence still pending from the client. | — |
 | D-6 | VAT | registered? rate? prices inclusive? | Configurable; need TRN and treatment. | Invoices |
-| D-7 | Hosting | Hostinger VPS KVM 1 now; KVM 2 at launch | Production + staging on one KVM 1 is too tight; see DEPLOYMENT.md. | Phase 10 |
+| D-7 | Hosting | — | **Decided 2026-12-18:** all development and staging run on the current Hostinger VPS KVM 1. The KVM 2 upgrade happens **after development is fully finished**, as part of Phase 10, before production goes live. The Phase 9 load test confirms whether it is needed. See DEPLOYMENT.md §3. | — |
 | D-8 | Media storage | VPS disk vs S3-compatible (Cloudflare R2) | R2: off-server, cheap, CDN-friendly, survives a server loss. | Phase 4 |
-| D-9 | Off-site backup location | R2 / Backblaze B2 / S3 | Any S3-compatible bucket in a different provider than the VPS. | Phase 10 |
+| D-9 | Off-site backup location | — | **Decided 2026-12-18 (left to us by Sedra): Backblaze B2**, EU Central region, with Object Lock, client-side encryption, plus Hostinger VPS snapshots as a second layer. Reasons in BACKUP_RECOVERY.md §2.1. The B2 account should be owned by the client or Sedra, not the developer. | — |
 | D-10 | WhatsApp number | — | Needed for floating button. | Phase 5 |
 | D-11 | Catalog at launch | 11 approved only / more | 11 only until content for others is approved. | Phase 4 |
 | D-12 | B2B / clinics | none / trade accounts | Not in launch scope unless confirmed. | — |
