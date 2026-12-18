@@ -18,9 +18,11 @@ claim the system is secure; verification happens in Phase 9 and continuously.
 | Enumeration | generic messages for login, reset, register | same |
 
 ## 2. Authorization model
-- **Permission-based RBAC.** Roles are sets of permissions (`role_permissions`); access functions in
-  every collection and custom endpoint check a permission, never a role name. Super Admin can create
-  custom roles from the permission list.
+- **Permission-based RBAC.** Roles are sets of permissions; access functions in every collection and
+  custom endpoint check a permission, never a role name. The six roles and their permissions are
+  fixed in code (`src/access/permissions.ts`, ADR-13, frozen in Phase 2) and tested against the
+  matrix in §4. Custom roles created in the admin are not in launch scope; they can be added later
+  if the client asks.
 - **Field-level** access for sensitive fields (cost/financial fields, roles, MFA secrets, order
   totals and statuses are read-only — changed only through service endpoints).
 - **Ownership** for customers: every query is scoped by `customer_id = session.customerId`; order

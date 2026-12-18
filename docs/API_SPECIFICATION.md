@@ -1,6 +1,6 @@
 # ROVAN — API architecture and endpoint specification
 
-Status: **Phase 1 draft for review.**
+Status: **v1.0, frozen in Phase 2 (2026-12-18).** Request/response shapes are code: `src/modules/*/schemas.ts`.
 
 ## 1. Principles
 - **Two API surfaces.** (1) The **Storefront API** — custom route handlers under `/api/store/*`,
@@ -51,7 +51,7 @@ Auth: **public** = no auth; **cart** = cart cookie (`rovan_cart`, HTTP-only, ran
 ### Checkout
 | Method | Path | Auth | Body / notes |
 |---|---|---|---|
-| POST | `/checkout` | cart (+customer optional) | Header `Idempotency-Key` (uuid). Body: `{ email, phone, name, address{emirate, city, area, street, building, apartment?, landmark?, instructions?}, deliveryMethod, paymentMethod, marketingOptIn, acceptTerms }`. Server: re-price, validate, reserve stock, create order `pending_payment`, create payment via provider adapter. Returns `{ orderNumber, confirmationToken, payment: { type: 'redirect' \| 'embedded' \| 'none', url?, clientToken? } }`. |
+| POST | `/checkout` | cart (+customer optional) | Header `Idempotency-Key` (uuid). Body: `{ email, locale, address{fullName, phone, emirate, city, area, street, building, apartment?, landmark?, instructions?}, deliveryMethod, paymentMethod, marketingOptIn, acceptTerms, expectedTotal }`. `expectedTotal` is the total the shopper saw; if the server's total differs the request fails with `PRICE_CHANGED` and nothing is charged. Server: re-price, validate, reserve stock, create order `pending_payment`, create payment via provider adapter. Returns `{ orderNumber, confirmationToken, payment: { type: 'redirect' \| 'embedded' \| 'none', url?, clientToken? } }`. |
 | GET | `/checkout/status/{confirmationToken}` | token | Polled by the confirmation page: `{ status, paymentStatus }`. Token is random, single-order, expires in 30 days. |
 | POST | `/checkout/{confirmationToken}/retry-payment` | token | New payment attempt for a `pending_payment` order (same reservation if not expired). |
 
@@ -112,3 +112,20 @@ corresponding fields are read-only in the admin:
 ## 4. Contracts as code
 Zod schemas in `src/modules/*/schemas.ts` are the single source for validation and TypeScript types,
 and generate an OpenAPI document (`/api/store/openapi.json`, admin-only in production) used by tests.
+
+Frozen in Phase 2 (unit tests in `tests/unit/contracts.test.ts`):
+| Module | Schemas |
+|---|---|
+| `common` | `Locale` (`en`/`ar`), `Fils`, `Money`, `Email` (trimmed, lower-cased), `UaeMobile` (accepts +971/00971/0 prefixes, spaces and Arabic-Indic digits; returns E.164), `Emirate` (7 emirates), `Text`, `IdempotencyKey`, `Pagination`, error codes with their HTTP status |
+| `catalog` | `ListProductsQuery`, `SearchQuery` |
+| `cart` | `AddCartItem`, `UpdateCartItem` (qty 0–20), `ApplyPromo`, `ShippingEstimate`, `CartToken` |
+| `checkout` | `Address`, `CheckoutRequest`, `CheckoutResponse` (https-only redirects), `ConfirmationToken`, `OrderNumber` |
+| `account` | `Register`, `Login`, `VerifyEmail`, `ForgotPassword`, `ResetPassword`, `UpdateProfile` (no email/role changes), `DeleteAccount`, `TrackOrder` |
+| `engagement` | `NewsletterSignup`, `ContactMessage` (honeypot), `CreateReview`, `AnalyticsBatch` (ANALYTICS.md catalogue; `purchase` only server-side) |
+| `orders` | `TransitionOrder`, `CancelOrder`, `CreateRefund`, `CreateOrderNote` + state machines |
+| `inventory` | `AdjustInventory` (receipt must add, damage must remove, note required for corrections) |
+| `shipping` | `CreateShipment` (manual or carrier), `UpdateShipmentStatus` |
+| `payments` | `ProviderCode`, `NormalizedPaymentEvent` (what every adapter produces) |
+
+Shopper prices are never accepted from the client: cart and checkout schemas have no price fields,
+and strict objects reject any extra key.

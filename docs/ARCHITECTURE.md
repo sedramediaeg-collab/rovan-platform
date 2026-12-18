@@ -108,16 +108,21 @@ admin UI; business rules live in services and are called from hooks, API routes 
 | # | Decision | Status |
 |---|---|---|
 | ADR-1 | Modular monolith on Next.js + Payload + PostgreSQL | Approved (2026-12-17) |
-| ADR-2 | Money as integer minor units (fils) in `bigint`/`integer` columns with CHECK constraints; currency code stored alongside | Proposed |
-| ADR-3 | Separate statuses for order, payment and fulfilment, each a state machine with history tables | Proposed |
-| ADR-4 | Stock reservation with conditional `UPDATE … WHERE available >= qty` in a transaction; ledger of movements | Proposed |
-| ADR-5 | Payments only via hosted or tokenized provider UI (PCI SAQ A scope) | Proposed |
-| ADR-6 | Webhooks: verify signature → store raw event (unique provider event id) → process in a job, idempotently | Proposed |
-| ADR-7 | Shipping per order: `manual` or a carrier adapter; capabilities discovered from the adapter | Proposed |
+| ADR-2 | Money as integer minor units (fils) with CHECK constraints; currency code stored alongside (physical type in ADR-12) | Approved (2026-12-18, Phase 1) |
+| ADR-3 | Separate statuses for order, payment and fulfilment, each a state machine with history tables | Approved (2026-12-18, Phase 1) |
+| ADR-4 | Stock reservation with conditional `UPDATE … WHERE available >= qty` in a transaction; ledger of movements | Approved (2026-12-18, Phase 1) |
+| ADR-5 | Payments only via hosted or tokenized provider UI (PCI SAQ A scope) | Approved (2026-12-18, Phase 1) |
+| ADR-6 | Webhooks: verify signature → store raw event (unique provider event id) → process in a job, idempotently | Approved (2026-12-18, Phase 1) |
+| ADR-7 | Shipping per order: `manual` or a carrier adapter; capabilities discovered from the adapter | Approved (2026-12-18, Phase 1) |
 | ADR-8 | Locales: `en` + `ar` (decided 2026-12-18) with field-level localization, `ar` falling back to `en` per field; shared slugs | Approved |
-| ADR-9 | Admin users and customers in separate auth collections; MFA for admins | Proposed |
-| ADR-10 | First-party analytics events, monthly partitions, 13-month raw retention, daily aggregates kept | Proposed |
-| ADR-11 | Deploy as Docker Compose on the client's VPS; images built in CI | Proposed |
+| ADR-9 | Admin users and customers in separate auth collections; MFA for admins | Approved (2026-12-18, Phase 1) |
+| ADR-10 | First-party analytics events, monthly partitions, 13-month raw retention, daily aggregates kept | Approved (2026-12-18, Phase 1) |
+| ADR-11 | Deploy as Docker Compose on the client's VPS; images built in CI | Approved (2026-12-18, Phase 1) |
+| ADR-12 | Money stored in Payload `number` (`numeric`) columns holding whole fils, guarded by `CHECK (col >= 0 AND col = trunc(col))` declared in `afterSchemaInit` (verified in a spike) | Proposed (Phase 2) |
+| ADR-13 | Six fixed admin roles; permission matrix in code (`src/access/permissions.ts`) with tests; no role tables | Proposed (Phase 2) |
+| ADR-14 | High-volume or lock-heavy tables (carts, reservations, idempotency, rate limits, analytics) are plain SQL tables, not Payload collections | Proposed (Phase 2) |
+| ADR-15 | Database triggers block deletes on financial/history tables and updates on append-only tables, on top of API access rules | Proposed (Phase 2) |
+| ADR-16 | API contracts as Zod schemas in `src/modules/*/schemas.ts` (strict objects, unknown keys rejected); state machines in `src/modules/orders/stateMachine.ts` | Proposed (Phase 2) |
 
 ## 4. Request flows
 
